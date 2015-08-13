@@ -41,10 +41,8 @@ user will be created:
 After the user is created on the first puppet run, you should use *padmin*
 rather than root.
 
-An SSH key is included that can used with clients supporting the PuTTy (.ppk),
-OpenSSH (.openssh) or Secure Shell/RFC4716 (.secsh) formats. The public key (.pub) will
-be configured for *padmin* via puppet. Add the private key to your client to
-connect using pre-shared keys.
+An existing SSH key pair will be configured for *padmin*. The private key is available in [PuTTy (.ppk)](rsa key 20150105.ppk),
+[OpenSSH (.openssh)](rsa key 20150105.openssh) or [Secure Shell/RFC4716 (.secsh)](rsa key 20150105.secsh) formats and the [rsa key 20150105.pub](public key) is stored [in hiera](https://github.com/puppetinabox/controlrepo/blob/d47d847ddf01c1df2532bb13462ce827b468808c/hiera/global.yaml#L6). You may also add your own or replace this existing key pair. Add the correct private key to your client to connect using pre-shared keys.
 
 ### Git
 
