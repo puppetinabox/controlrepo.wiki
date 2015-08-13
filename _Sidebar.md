@@ -1,1 +1,2 @@
-[[What is PuppetInABox?]]
+** Intro **
+* [[What is PuppetInABox?]]
