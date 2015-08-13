@@ -12,13 +12,11 @@ These repos will become specific to your lab environment and it is suggested tha
   * [controlrepo](https://github.com/puppetinabox/controlrepo)
   * [lab_config](https://github.com/puppetinabox/lab_config)
 
-The repository URLs, whether forks, duplicates, or originals, will be used during
-the next step.
+The repository URLs, whether forks, duplicates, or originals, will be used during the next step.
 
 ### Git Modifications ###
 
-In your *controlrepo production* branch, modify the *git* references in the
-**Puppetfile** to point to your fork/duplicate repos:
+In your *controlrepo production* branch, modify the *git* references in the **Puppetfile** to point to your fork/duplicate repos:
 
     # Original
     mod 'lab_config',
@@ -60,8 +58,7 @@ Modify **r10k_installation.pp** to reference the new controlrepo location:
 
 You may also modify the settings in **hiera.pp** if you desire (optional).
 
-Hiera data is located in the *controlrepo*'s `hiera` directory.
-Configuration files, such as DNS zones, are located in the *lab_config* repository's `files` directories.
+Hiera data is located in the *controlrepo*'s `hiera` directory. Configuration files, such as DNS zones, are located in the *lab_config* repository's `files` directories.
 
 Commit and push the changes upstream:
 
@@ -70,3 +67,5 @@ Commit and push the changes upstream:
     git push origin production
     # lab_config
     git push origin master
+
+You're ready to rock'n'roll!
