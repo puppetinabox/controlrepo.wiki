@@ -16,4 +16,4 @@ This project aims to provide the user with a puppetized lab setup. It can be use
 
 The user must provide a default gateway for external access.
 
-Puppetinabox was covered on the 1/14/2015 vBrownBag DevOps Series. [https://www.youtube.com/watch?v=KjySrUxLK0s](Watch the video) and [check out the slides](http://www.slideshare.net/rnelson0/vbrownbag-devops-series-puppetinabox)!
+Puppetinabox was covered on the 1/14/2015 vBrownBag DevOps Series. [Watch the video](https://www.youtube.com/watch?v=KjySrUxLK0s) and [check out the slides](http://www.slideshare.net/rnelson0/vbrownbag-devops-series-puppetinabox)!
