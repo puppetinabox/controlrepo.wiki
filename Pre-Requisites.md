@@ -8,6 +8,8 @@
 
 **Puppet**: Tested with Puppet 3.7.3. Your OS templates should all include puppet.
 
+**mod_passenger**: You or your distribution must provide `mod_passenger` for the Puppet master. Many distributions provide a package through their own or ancillary repositories. For Red Hat EL/CentOS 6, **mod_passenger has been removed from the EPEL!** You may use [Phusion's repository and package](https://www.phusionpassenger.com/library/install/apache/install/oss/el6/), though it would require disabling SELinux or upgrading to a non-standard kernel of 2.6.39 or higher (see [Issue #53](https://github.com/puppetinabox/controlrepo/issues/53) for more details).
+
 ### Network
 The lab includes sample data and dns zone files describing 10.0.0.0/24. The DNS suffix is *example.com*. The following IP assignments are suggested and should be configured in your OS templates:
 
