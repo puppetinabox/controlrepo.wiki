@@ -1,4 +1,4 @@
-The puppet master must be bootstrapped. Create a new node (vm, vagrant box, bare metal, docker, etc) called *puppet* (suggested IP 10.0.0.5). The entire bootstrap section will all be performed on this node.  DNS should point the short name *puppet* to this IP (i.e.  *puppet.example.com* resolves to this node). If you do not have DNS configured (we will set up DNS later in this lab), then an **/etc/hosts** entry on nodes will suffice for the moment.
+The puppet master must be bootstrapped. Create a new node (vm, vagrant box, bare metal, docker, etc) called *puppet* (suggested IP 10.0.1.5). The entire bootstrap section will all be performed on this node.  DNS should point the short name *puppet* to this IP (i.e.  *puppet.example.com* resolves to this node). If you do not have DNS configured (we will set up DNS later in this lab), then an **/etc/hosts** entry on nodes will suffice for the moment.
 
 Log in as root. Generate ssh keys for root and add them as [deploy keys](https://developer.github.com/guides/managing-deploy-keys/#deploy-keys) to your repos, or as ssh keys for your Github account. [Set up Git](https://help.github.com/articles/set-up-git/#setting-up-git) with the correct user.name and user.email.
 
@@ -21,13 +21,13 @@ If the script encounters any issues, proceed step by step with the remaining ins
 
 The manual install is intended for those who want a better understanding of the bootstrapping process itself, and anyone who encounters issues with the automated bootstrap script.
 
-Install some modules for the bootstrap process in a temporary location. [zack/r10k](https://forge.puppetlabs.com/zack/r10k) installs r10k and [hunner/hiera](https://forge.puppetlabs.com/hunner/hiera) creates the hiera configuration and directories.
+Install some modules for the bootstrap process in a temporary location. [zack/r10k](https://forge.puppetlabs.com/zack/r10k) installs r10k; [hunner/hiera](https://forge.puppetlabs.com/hunner/hiera) creates the hiera configuration and directories; [jlambert121/puppet](https://forge.puppetlabs.com/jlambert121/puppet) manages the puppetserver and puppet agents; [stahnma/epel](https://forge.puppetlabs.com/stahnma/epel) installs the Extra Packages for Enterprise Linux repos.
 
     mkdir -p /root/bootstrap/modules
-    puppet module install --modulepath=/root/bootstrap/modules zack/r10k --version 2.5.4
-    puppet module install --modulepath=/root/bootstrap/modules stahnma/epel --version 1.0.2
-    puppet module install --modulepath=/root/bootstrap/modules stephenrjohnson/puppet --version 1.3.1
-    puppet module install --modulepath=/root/bootstrap/modules hunner/hiera --version 1.1.1
+    puppet module install --modulepath=/root/bootstrap/modules jlambert121/puppet --version 0.7.0
+    puppet module install --modulepath=/root/bootstrap/modules zack/r10k --version 3.2.0
+    puppet module install --modulepath=/root/bootstrap/modules stahnma/epel --version 1.2.2
+    puppet module install --modulepath=/root/bootstrap/modules hunner/hiera --version 1.4.1
 
 Apply the puppet configuration
 
@@ -45,7 +45,11 @@ This will install r10k and configure it to use your defined *controlrepo*. You c
 
     r10k deploy environment -p
 
-This will create a puppet environment called production at **/etc/puppet/environments/production** with all of the modules specified in the *controlrepo* **Puppetfile**, including the other repos that you forked. The hiera data is located at `/etc/puppet/environments/%{environment}/hiera`.
+This will create a puppet environment called production at **/etc/puppetlabs/code/environments/production** with all of the modules specified in the *controlrepo* **Puppetfile**, including the other repos that you forked. The hiera data is located at `/etc/puppetlabs/code/environments/%{environment}/hiera`.
+
+Restart the `puppetserver` service to re-read the hiera config that we changed above.
+
+    systemctl restart puppetserver
 
 Puppet is now ready for its first run.  You may preview what will be applied to the puppet master with the noop flag:
 
@@ -55,11 +59,11 @@ You can then apply the catalog by dropping the noop flag:
 
     puppet agent -t
 
-> You may have to run the above command twice. The initial setup involves creating a database, populating it, and starting the database service, which can sometimes take longer than the puppet's timeout. Don't worry, just run the command again and it will complete on the second try.
+> You may have to run the above command twice. The initial setup involves creating a database, populating it, and starting the database service, which can sometimes take longer than the puppet's timeout. If it does, don't worry, just run the command again and it will complete on the second try. You can usually avoid this by increasing the CPU/RAM of the node.
 
 Lastly, ensure that the *puppet* service (the agent) is running and set to run at startup. On an EL linux, use the following commands:
 
-    chkconfig puppet on
-    service puppet start
+    systemctl enable puppet
+    systemctl start puppet
 
-Congratulations! You now have a fully functioning puppet server that supports puppet with Apache/Passenger for scalability, hiera for external data, and puppetdb for exported resources and reporting.
+Congratulations! You now have a fully functioning puppet server that supports puppet via `puppetserver`, hiera for external data, and puppetdb for exported resources and reporting.
