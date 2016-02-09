@@ -4,24 +4,24 @@
 4. [Git](#git)
 
 ### Supported Software
-**OS**: CentOS 6.5 and 6.6 have been tested thoroughly, specifically with [my CentOS kickstart](http://rnelson0.com/2014/04/18/kickstart-your-centos-template/). Other Linux distributions may work. Please report any successes or failures via issues. Unless otherwise stated, all nodes are assumed to be CentOS 6.5.
+**OS**: CentOS 7.2 has been tested thoroughly, specifically with [an EL7 kickstart](http://rnelson0.com/2015/12/04/kickstart-your-centos-template-el7-edition/). Other Linux distributions may work. Please report any successes or failures via issues. Unless otherwise stated, all nodes are assumed to run CentOS 7.x.
 
-**Puppet**: Tested with Puppet 3.7.3. Your OS templates should all include puppet.
+**Puppet**: Tested with Puppet 4.3.2. Your OS templates should all include puppet.
 
-**mod_passenger**: You or your distribution must provide `mod_passenger` for the Puppet master. Many distributions provide a package through their own or ancillary repositories. For Red Hat EL/CentOS 6, **mod_passenger has been removed from the EPEL!** You may use [Foreman's nightly builds](https://media-glass.es/2014/07/27/upgrading-servers-centos-7/), though it would require disabling SELinux or upgrading to a non-standard kernel of 2.6.39 or higher (see [Issue #53](https://github.com/puppetinabox/controlrepo/issues/53) for more details).
+**puppetserver**: PuppetInABox now uses the new `puppetserver` process for the master's service. If you wish to use the older apache/passenger, see [Issue #53](https://github.com/puppetinabox/controlrepo/issues/53) for more details and understand it will not work out of the box with recent versions. Tag `v2.0.1` is the last version to support passenger.
 
 ### Network
-The lab includes sample data and dns zone files describing 10.0.0.0/24. The DNS suffix is *example.com*. The following IP assignments are suggested and should be configured in your OS templates:
+The lab includes sample data and dns zone files describing 10.0.1.0/24. The DNS suffix is *example.com*. The following IP assignments are suggested and should be configured in your OS templates:
 
-  * 10.0.0.1 - default gw (user provided)
-  * 10.0.0.5 - puppet
-  * 10.0.0.10 - build
-  * 10.0.0.11 - phpmyadmin
-  * 10.0.0.40 - mysql
-  * 10.0.0.251 - tftp
-  * 10.0.0.252 - yumrepo (CNAME yum)
-  * 10.0.0.253 - dns
-  * 10.0.0.254 - dhcp
+  * 10.0.1.1 - default gw (user provided)
+  * 10.0.1.5 - puppet
+  * 10.0.1.10 - build
+  * 10.0.1.11 - phpmyadmin
+  * 10.0.1.40 - mysql
+  * 10.0.1.251 - tftp
+  * 10.0.1.252 - yumrepo (CNAME yum)
+  * 10.0.1.253 - dns
+  * 10.0.1.254 - dhcp
 
 You are encouraged to change the DNS suffix and IP assignments. The documentation will make use of the sample suffix and IPs, however.
 
