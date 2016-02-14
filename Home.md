@@ -4,10 +4,8 @@ This project aims to provide the user with a puppetized lab setup. It can be use
 
   * dns
   * dhcp
-  * puppet
-  * puppetdb
-  * hiera
-  * r10k
+  * kickstart
+  * puppet (puppetserver, puppetdb, hiera, r10k)
   * yum repository
   * build server
   * mysql
