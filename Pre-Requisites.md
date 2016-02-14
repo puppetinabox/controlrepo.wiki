@@ -18,6 +18,7 @@ The lab includes sample data and dns zone files describing 10.0.1.0/24. The DNS 
   * 10.0.1.10 - build
   * 10.0.1.11 - phpmyadmin
   * 10.0.1.40 - mysql
+  * 10.0.1.250 - kickstart
   * 10.0.1.251 - tftp
   * 10.0.1.252 - yumrepo (CNAME yum)
   * 10.0.1.253 - dns
